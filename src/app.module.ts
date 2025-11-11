@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserModule } from './user/user.module';
 import { User } from './user/user.entity';
+import { SchoolClass } from './school-classes/school-classes.entity';
 import { SchoolClassesModule } from './school-classes/school-classes.module';
 
 
@@ -14,7 +15,7 @@ import { SchoolClassesModule } from './school-classes/school-classes.module';
       username: 'root',
       password: '123456',
       database: 'thequiz',
-      entities: [User],
+      entities: [User,SchoolClass],
       synchronize: true, // ⚠️ Only for development
       
       logging: true,     // optional, for query logs
