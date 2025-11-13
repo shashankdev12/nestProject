@@ -17,4 +17,10 @@ export class SchoolClassesService {
         console.log('Fetched users from DB:', classes);
         return classes;
       }
+
+      async createSchoolClass(data: Partial<SchoolClass>): Promise<SchoolClass> {
+        const newClass = this.schoolRepository.create(data);
+        return this.schoolRepository.save(newClass);
+      }
+
 }

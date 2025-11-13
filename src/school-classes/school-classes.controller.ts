@@ -5,8 +5,14 @@ import { SchoolClassesService } from './school-classes.service';
 export class SchoolClassesController {
     constructor(private readonly schoolClassesService: SchoolClassesService) {}
 
-    @Get()
+  @Get()
   async findAll() {
     return this.schoolClassesService.findAll();
+  }
+
+  @Post("SaveSchoolClass")
+  async create(@Body() body)
+  {
+    return this.schoolClassesService.createSchoolClass(body);
   }
 }
