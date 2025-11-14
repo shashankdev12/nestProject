@@ -18,9 +18,9 @@ export class SchoolClassesService {
         return classes;
       }
 
-      async createSchoolClass(data: Partial<SchoolClass>): Promise<SchoolClass> {
-        const newClass = this.schoolRepository.create(data);
-        return this.schoolRepository.save(newClass);
-      }
+    async createSchoolClass(data: Partial<SchoolClass>): Promise<SchoolClass> {
+      const newClass = this.schoolRepository.create(data);
+      return this.schoolRepository.save(newClass);
+    }
 
 }

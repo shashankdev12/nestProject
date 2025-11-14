@@ -4,6 +4,9 @@ import { UserModule } from './user/user.module';
 import { User } from './user/user.entity';
 import { SchoolClass } from './school-classes/school-classes.entity';
 import { SchoolClassesModule } from './school-classes/school-classes.module';
+import { SubjectsModule } from './subjects/subjects.module';
+import { Subject } from './subjects/entities/subject.entity';
+
 
 
 @Module({
@@ -15,13 +18,14 @@ import { SchoolClassesModule } from './school-classes/school-classes.module';
       username: 'root',
       password: '123456',
       database: 'thequiz',
-      entities: [User,SchoolClass],
+      entities: [User,SchoolClass,Subject],
       synchronize: true, // ⚠️ Only for development
       
       logging: true,     // optional, for query logs
     }),
     UserModule,
     SchoolClassesModule,
+    SubjectsModule,
      // 👈 Import your User module
   ],
 })
