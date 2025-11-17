@@ -3,6 +3,7 @@ import { LoginDto } from './dto/login.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UserService {
@@ -36,6 +37,14 @@ export class UserService {
     const users = await this.userRepository.find();
     console.log('Fetched users from DB:', users);
     return users;
+  }
+
+   async createUser(username: string, password: string) {
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = this.userRepository.create({ username, password: hashedPassword });
+
+    return this.userRepository.save(user);
   }
 
 }

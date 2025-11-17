@@ -8,10 +8,16 @@ export class UserController {
     constructor(private readonly userService: UserService) {}
 
 
-    @Post('login')
-      login(@Body() loginDto: LoginDto) {
-      return this.userService.login(loginDto);
-    }
+  @Post('login')
+    login(@Body() loginDto: LoginDto) {
+    return this.userService.login(loginDto);
+  }
+
+
+  @Post('create')
+    createUser(@Body() body: any) {
+    return this.userService.login(body);
+  }
 
 
   // @Post('register')

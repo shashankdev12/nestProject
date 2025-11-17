@@ -6,6 +6,7 @@ import { SchoolClass } from './school-classes/school-classes.entity';
 import { SchoolClassesModule } from './school-classes/school-classes.module';
 import { SubjectsModule } from './subjects/subjects.module';
 import { Subject } from './subjects/entities/subject.entity';
+import { AuthModule } from './auth/auth.module';
 
 
 
@@ -26,7 +27,9 @@ import { Subject } from './subjects/entities/subject.entity';
     UserModule,
     SchoolClassesModule,
     SubjectsModule,
+    AuthModule,
      // 👈 Import your User module
   ],
+  
 })
 export class AppModule {}
