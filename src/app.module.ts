@@ -7,6 +7,7 @@ import { SchoolClassesModule } from './school-classes/school-classes.module';
 import { SubjectsModule } from './subjects/subjects.module';
 import { Subject } from './subjects/entities/subject.entity';
 import { AuthModule } from './auth/auth.module';
+import { QuestionsModule } from './questions/questions.module';
 
 
 
@@ -28,6 +29,7 @@ import { AuthModule } from './auth/auth.module';
     SchoolClassesModule,
     SubjectsModule,
     AuthModule,
+    QuestionsModule,
      // 👈 Import your User module
   ],
   

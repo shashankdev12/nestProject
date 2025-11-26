@@ -4,22 +4,21 @@ import { UsersService } from '../users/users.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(
-    private authService: AuthService,
-    private userService: UsersService,
-  ) {}
+//   constructor(private authService: AuthService,
+//               private userService: UsersService,
+//   ) {}
 
-  @Post('signup')
-  async signup(@Body() body: any) {
-    return this.userService.createUser(body.email, body.password);
-  }
+//   @Post('signup')
+//   async signup(@Body() body: any) {
+//     return this.userService.createUser(body.email, body.password);
+//   }
 
-  @Post('login')
-  async login(@Body() body: any) {
-    const user = await this.authService.validateUser(
-      body.email,
-      body.password,
-    );
-    return this.authService.login(user);
-  }
+//   @Post('login')
+//   async login(@Body() body: any) {
+//     const user = await this.authService.validateUser(
+//       body.email,
+//       body.password,
+//     );
+//     return this.authService.login(user);
+//   }
 }
