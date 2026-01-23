@@ -21,8 +21,8 @@ import { QuestionsModule } from './questions/questions.module';
       password: '123456',
       database: 'thequiz',
       entities: [User,SchoolClass,Subject],
-      synchronize: true, // ⚠️ Only for development
-      
+      synchronize: false, // ⚠️ Only for development
+      timezone: 'Z',
       logging: true,     // optional, for query logs
     }),
     UserModule,

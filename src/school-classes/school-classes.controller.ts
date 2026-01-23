@@ -3,7 +3,7 @@ import { SchoolClassesService } from './school-classes.service';
 
 @Controller('school-classes')
 export class SchoolClassesController {
-    constructor(private readonly schoolClassesService: SchoolClassesService) {}
+  constructor(private readonly schoolClassesService: SchoolClassesService) {}
 
   @Get()
   async findAll() {

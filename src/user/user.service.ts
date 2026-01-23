@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Body, Injectable } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import * as bcrypt from 'bcrypt';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable()
 export class UserService {
@@ -11,17 +12,27 @@ export class UserService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    private authService: AuthService
   ) {}
 
     private readonly mockUser = {
     username: 'admin',
-    password: 'admin123', // In production, use hashed passwords!
+    password: '123456', // In production, use hashed passwords!
   };
 
-  login(loginDto: LoginDto): any {
-    const { username, password } = loginDto;
-    if (username === this.mockUser.username && password === this.mockUser.password) {
-      return { message: 'Login successful', token: 'fake-jwt-token' };
+  async login(body:any): Promise<any> {
+
+
+    //const user = await this.authService.validateUser(body.email, body.password);
+    //const { username, password } = {username: 'admin',password: 'admin123'};
+    console.log(body)
+
+    if (body.username === this.mockUser.username && body.password === this.mockUser.password) 
+    {
+      const user = await this.authService.validateUser(body.email, body.password);
+      // return JWT token
+      const accessToken = await  this.authService.login(user);
+      return { message: 'Login successful', token: accessToken };
     } else {
       return { message: 'Invalid credentials' };
     }
@@ -41,9 +52,7 @@ export class UserService {
 
    async createUser(username: string, password: string) {
     const hashedPassword = await bcrypt.hash(password, 10);
-
     const user = this.userRepository.create({ username, password: hashedPassword });
-
     return this.userRepository.save(user);
   }
 

@@ -8,6 +8,15 @@ export class User {
   @Column()
   username: string;
 
-  @Column()
-  password: string;
+@Column()
+password: string;
+
+@Column({
+  type: "datetime",
+  nullable: true,
+})
+created: string;;
+
+
+
 }

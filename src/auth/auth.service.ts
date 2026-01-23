@@ -1,28 +1,32 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { UserService } from '../user/user.service';
 
 @Injectable()
 export class AuthService {
-  constructor(
-    private userService: UserService,
-    private jwtService: JwtService,
-  ) {}
+  constructor(private jwtService: JwtService) {}
 
-  async validateUser(email: string, pass: string) {
-    // const user = await this.userService.findByEmail(email);
-    // if (!user) throw new UnauthorizedException('User not found');
+  // validate user during login
+  async validateUser(email: string, password: string) {
+    // Replace with DB query
+    const user = {
+      id: 1,
+      email: 'test@example.com',
+      password: await bcrypt.hash('123456', 10),
+    };
 
-    // const passwordMatch = await bcrypt.compare(pass, user.password);
-    // if (!passwordMatch) throw new UnauthorizedException('Wrong password');
+    const isPasswordMatch = await bcrypt.compare(password, user.password);
 
-    // return user;
+    if (!isPasswordMatch) {
+      throw new UnauthorizedException('Invalid Credentials');
+    }
+
+    return user;
   }
 
+  // generate JWT
   async login(user: any) {
-    const payload = { email: user.email, sub: user.id };
-
+    const payload = { sub: user.id, email: user.email };
     return {
       access_token: this.jwtService.sign(payload),
     };
