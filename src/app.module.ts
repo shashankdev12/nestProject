@@ -8,6 +8,7 @@ import { SubjectsModule } from './subjects/subjects.module';
 import { Subject } from './subjects/entities/subject.entity';
 import { AuthModule } from './auth/auth.module';
 import { QuestionsModule } from './questions/questions.module';
+import { QuestionsClass1Module } from './questions-class1/questions-class1.module';
 
 
 
@@ -30,7 +31,7 @@ import { QuestionsModule } from './questions/questions.module';
     SubjectsModule,
     AuthModule,
     QuestionsModule,
-     // 👈 Import your User module
+    QuestionsClass1Module,
   ],
   
 })
